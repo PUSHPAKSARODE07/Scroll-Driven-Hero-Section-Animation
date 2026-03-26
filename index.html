@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITZFIZZ — Scroll Hero</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP + ScrollTrigger + SplitText-like via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bebas Neue"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+            body: ['"DM Sans"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-[#080808] text-white overflow-x-hidden font-body">
+
+  <!-- ─────────────────────────────────────────── -->
+  <!--  CURSOR                                     -->
+  <!-- ─────────────────────────────────────────── -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!--  NOISE OVERLAY                              -->
+  <!-- ─────────────────────────────────────────── -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!--  NAV                                        -->
+  <!-- ─────────────────────────────────────────── -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 px-8 md:px-16 py-6 flex items-center justify-between">
+    <div id="nav-logo" class="font-display text-2xl tracking-[0.25em] text-white/90 opacity-0">
+      ITZFIZZ
+    </div>
+    <ul id="nav-links" class="hidden md:flex gap-10 text-xs tracking-[0.2em] uppercase text-white/50 font-mono opacity-0">
+      <li><a href="#" class="nav-link hover:text-white transition-colors duration-300">Services</a></li>
+      <li><a href="#" class="nav-link hover:text-white transition-colors duration-300">Work</a></li>
+      <li><a href="#" class="nav-link hover:text-white transition-colors duration-300">About</a></li>
+      <li><a href="#" class="nav-link hover:text-white transition-colors duration-300">Contact</a></li>
+    </ul>
+    <button id="nav-cta" class="opacity-0 hidden md:block border border-[#e8ff47]/60 text-[#e8ff47] text-xs tracking-[0.2em] uppercase font-mono px-5 py-2 hover:bg-[#e8ff47] hover:text-black transition-all duration-300">
+      Get Started
+    </button>
+  </nav>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!--  HERO SECTION  (scroll container)           -->
+  <!-- ─────────────────────────────────────────── -->
+  <section id="hero" class="relative w-full h-screen flex items-center overflow-hidden">
+
+    <!-- Radial glow background -->
+    <div class="hero-glow" aria-hidden="true"></div>
+    <!-- Grid lines -->
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <!-- LEFT: Vertical headline letters -->
+    <div id="headline-column" class="absolute left-0 top-0 h-full flex flex-col justify-center pl-8 md:pl-16 z-20 pt-20">
+      <div id="headline-wrapper" class="flex flex-col">
+        <!-- Letters are injected by JS -->
+      </div>
+    </div>
+
+    <!-- CENTER: Car image -->
+    <div id="car-stage" class="absolute inset-0 flex items-center justify-center z-10">
+      <div id="car-wrapper">
+        <img
+          id="car-img"
+          src="https://paraschaturvedi.github.io/car-scroll-animation/McLaren%20720S%202022%20top%20view.png"
+          alt="McLaren 720S top view"
+          class="car-image"
+          draggable="false"
+        />
+        <!-- Reflection -->
+        <div id="car-reflection" aria-hidden="true"></div>
+        <!-- Speed lines -->
+        <div class="speed-lines" id="speed-lines" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Stats column -->
+    <div id="stats-column" class="absolute right-0 top-0 h-full flex flex-col justify-center pr-8 md:pr-16 z-20 pt-20">
+      <div class="stats-wrapper flex flex-col gap-8">
+
+        <div class="stat-item opacity-0" data-stat="0">
+          <div class="stat-number font-display text-5xl md:text-6xl text-[#e8ff47] leading-none">58<span class="text-3xl">%</span></div>
+          <div class="stat-label text-xs tracking-[0.18em] uppercase text-white/40 font-mono mt-2 max-w-[140px]">Increase in<br/>pick up point use</div>
+          <div class="stat-bar mt-3"><div class="stat-bar-fill" style="--w:58%"></div></div>
+        </div>
+
+        <div class="stat-item opacity-0" data-stat="1">
+          <div class="stat-number font-display text-5xl md:text-6xl text-white/90 leading-none">23<span class="text-3xl text-white/40">%</span></div>
+          <div class="stat-label text-xs tracking-[0.18em] uppercase text-white/40 font-mono mt-2 max-w-[140px]">Decreased in<br/>customer phone calls</div>
+          <div class="stat-bar mt-3"><div class="stat-bar-fill accent-muted" style="--w:23%"></div></div>
+        </div>
+
+        <div class="stat-item opacity-0" data-stat="2">
+          <div class="stat-number font-display text-5xl md:text-6xl text-[#e8ff47] leading-none">27<span class="text-3xl">%</span></div>
+          <div class="stat-label text-xs tracking-[0.18em] uppercase text-white/40 font-mono mt-2 max-w-[140px]">Increase in<br/>pick up point use</div>
+          <div class="stat-bar mt-3"><div class="stat-bar-fill" style="--w:27%"></div></div>
+        </div>
+
+        <div class="stat-item opacity-0" data-stat="3">
+          <div class="stat-number font-display text-5xl md:text-6xl text-white/90 leading-none">40<span class="text-3xl text-white/40">%</span></div>
+          <div class="stat-label text-xs tracking-[0.18em] uppercase text-white/40 font-mono mt-2 max-w-[140px]">Decreased in<br/>customer phone calls</div>
+          <div class="stat-bar mt-3"><div class="stat-bar-fill accent-muted" style="--w:40%"></div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BOTTOM: scroll indicator -->
+    <div id="scroll-cta" class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 z-20">
+      <span class="text-[10px] tracking-[0.3em] uppercase font-mono text-white/30">Scroll</span>
+      <div class="scroll-arrow-wrap">
+        <div class="scroll-arrow"></div>
+      </div>
+    </div>
+
+    <!-- scan line -->
+    <div id="scan-line" aria-hidden="true"></div>
+
+  </section>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!--  SCROLL SECTIONS (for scroll distance)      -->
+  <!-- ─────────────────────────────────────────── -->
+  <section id="scroll-spacer" class="relative w-full" style="height: 300vh;">
+    <!-- Pinned scroll space — no visible content needed -->
+
+    <!-- Sticky reveal text that appears at end of scroll -->
+    <div id="outro-reveal" class="sticky top-1/2 -translate-y-1/2 w-full flex justify-center items-center opacity-0 pointer-events-none z-30 px-8">
+      <div class="text-center">
+        <p class="font-display text-[8vw] md:text-[6vw] tracking-[0.15em] text-white/10 leading-none" id="outro-text">
+          BEYOND THE LIMIT
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!--  SECOND SECTION                             -->
+  <!-- ─────────────────────────────────────────── -->
+  <section id="section-two" class="relative min-h-screen w-full flex items-center justify-center overflow-hidden px-8 md:px-24">
+    <div class="section-two-glow" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <p class="section-tag font-mono text-xs tracking-[0.3em] text-[#e8ff47] uppercase mb-6 opacity-0">
+        — The Platform —
+      </p>
+      <h2 class="font-display text-[12vw] md:text-[9vw] tracking-[0.08em] leading-none text-white opacity-0 section-heading">
+        REINVENT<br/>DELIVERY
+      </h2>
+      <p class="mt-8 text-sm md:text-base text-white/40 font-body leading-relaxed max-w-lg mx-auto opacity-0 section-body">
+        ITZFIZZ reimagines last-mile logistics — blending real-time intelligence with physical precision so every package arrives exactly when it should.
+      </p>
+      <div class="mt-12 flex flex-col sm:flex-row gap-4 justify-center opacity-0 section-ctas">
+        <button class="btn-primary px-10 py-4 text-xs tracking-[0.25em] uppercase font-mono">
+          See Our Work
+        </button>
+        <button class="btn-ghost px-10 py-4 text-xs tracking-[0.25em] uppercase font-mono">
+          Learn More
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
